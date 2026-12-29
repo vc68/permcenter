@@ -1,0 +1,16 @@
+# Gradle / Android Studio
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+captures/
+.cxx/
+.externalNativeBuild/
+
+# 本地/临时
+*.log
+*.hprof
+.DS_Store
+Thumbs.db

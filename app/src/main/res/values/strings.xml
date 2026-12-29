@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">权限中心</string>
+    <string name="search_hint">搜索应用名或包名</string>
+    <string name="chip_system">系统应用</string>
+    <string name="chip_modified">仅已修改</string>
+    <string name="chip_denied">仅已拒绝</string>
+    <string name="menu_op_list">权限视图</string>
+    <string name="menu_refresh">刷新</string>
+    <string name="menu_about">关于</string>
+</resources>

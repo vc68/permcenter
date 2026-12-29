@@ -1,0 +1,390 @@
+[
+ {
+  "op": "COARSE_LOCATION",
+  "label": "粗略位置"
+ },
+ {
+  "op": "FINE_LOCATION",
+  "label": "精准位置"
+ },
+ {
+  "op": "GPS",
+  "label": "GPS"
+ },
+ {
+  "op": "VIBRATE",
+  "label": "振动"
+ },
+ {
+  "op": "READ_CONTACTS",
+  "label": "读取联系人"
+ },
+ {
+  "op": "WRITE_CONTACTS",
+  "label": "修改联系人"
+ },
+ {
+  "op": "READ_CALL_LOG",
+  "label": "读取通话记录"
+ },
+ {
+  "op": "WRITE_CALL_LOG",
+  "label": "修改通话记录"
+ },
+ {
+  "op": "READ_CALENDAR",
+  "label": "读取日历"
+ },
+ {
+  "op": "WRITE_CALENDAR",
+  "label": "修改日历"
+ },
+ {
+  "op": "WIFI_SCAN",
+  "label": "WLAN扫描"
+ },
+ {
+  "op": "POST_NOTIFICATION",
+  "label": "通知"
+ },
+ {
+  "op": "NEIGHBORING_CELLS",
+  "label": "手机网络扫描"
+ },
+ {
+  "op": "CALL_PHONE",
+  "label": "拨打电话"
+ },
+ {
+  "op": "READ_SMS",
+  "label": "读取短信"
+ },
+ {
+  "op": "WRITE_SMS",
+  "label": "编写短信"
+ },
+ {
+  "op": "RECEIVE_SMS",
+  "label": "接收短信"
+ },
+ {
+  "op": "RECEIVE_EMERGECY_SMS",
+  "label": "接收紧急短信"
+ },
+ {
+  "op": "RECEIVE_MMS",
+  "label": "接收彩信"
+ },
+ {
+  "op": "RECEIVE_WAP_PUSH",
+  "label": "接收 WAP PUSH 消息"
+ },
+ {
+  "op": "SEND_SMS",
+  "label": "发送短信"
+ },
+ {
+  "op": "READ_ICC_SMS",
+  "label": "读取 ICC 短信"
+ },
+ {
+  "op": "WRITE_ICC_SMS",
+  "label": "写入 ICC 短信"
+ },
+ {
+  "op": "WRITE_SETTINGS",
+  "label": "修改系统设置"
+ },
+ {
+  "op": "SYSTEM_ALERT_WINDOW",
+  "label": "显示在其他应用的上层"
+ },
+ {
+  "op": "ACCESS_NOTIFICATIONS",
+  "label": "访问通知"
+ },
+ {
+  "op": "CAMERA",
+  "label": "相机"
+ },
+ {
+  "op": "RECORD_AUDIO",
+  "label": "录制音频"
+ },
+ {
+  "op": "PLAY_AUDIO",
+  "label": "播放音频"
+ },
+ {
+  "op": "READ_CLIPBOARD",
+  "label": "读取剪贴板内容"
+ },
+ {
+  "op": "WRITE_CLIPBOARD",
+  "label": "修改剪贴板内容"
+ },
+ {
+  "op": "TAKE_MEDIA_BUTTONS",
+  "label": "媒体按钮"
+ },
+ {
+  "op": "TAKE_AUDIO_FOCUS",
+  "label": "音频焦点"
+ },
+ {
+  "op": "AUDIO_MASTER_VOLUME",
+  "label": "主音量"
+ },
+ {
+  "op": "AUDIO_VOICE_VOLUME",
+  "label": "语音音量"
+ },
+ {
+  "op": "AUDIO_RING_VOLUME",
+  "label": "铃声音量"
+ },
+ {
+  "op": "AUDIO_MEDIA_VOLUME",
+  "label": "媒体音量"
+ },
+ {
+  "op": "AUDIO_ALARM_VOLUME",
+  "label": "闹钟音量"
+ },
+ {
+  "op": "AUDIO_NOTIFICATION_VOLUME",
+  "label": "通知音量"
+ },
+ {
+  "op": "AUDIO_BLUETOOTH_VOLUME",
+  "label": "蓝牙音量"
+ },
+ {
+  "op": "WAKE_LOCK",
+  "label": "保持唤醒状态"
+ },
+ {
+  "op": "MONITOR_LOCATION",
+  "label": "监测位置"
+ },
+ {
+  "op": "MONITOR_HIGH_POWER_LOCATION",
+  "label": "监控高电耗位置信息服务"
+ },
+ {
+  "op": "GET_USAGE_STATS",
+  "label": "获取使用情况统计信息"
+ },
+ {
+  "op": "MUTE_MICROPHONE",
+  "label": "将麦克风静音或取消静音"
+ },
+ {
+  "op": "TOAST_WINDOW",
+  "label": "显示 Toast"
+ },
+ {
+  "op": "PROJECT_MEDIA",
+  "label": "投影媒体"
+ },
+ {
+  "op": "ACTIVATE_VPN",
+  "label": "激活 VPN"
+ },
+ {
+  "op": "WRITE_WALLPAPER",
+  "label": "写入壁纸"
+ },
+ {
+  "op": "ASSIST_STRUCTURE",
+  "label": "辅助结构"
+ },
+ {
+  "op": "ASSIST_SCREENSHOT",
+  "label": "辅助屏幕截图"
+ },
+ {
+  "op": "READ_PHONE_STATE",
+  "label": "读取手机状态"
+ },
+ {
+  "op": "ADD_VOICEMAIL",
+  "label": "添加语音邮件"
+ },
+ {
+  "op": "USE_SIP",
+  "label": "使用 SIP"
+ },
+ {
+  "op": "PROCESS_OUTGOING_CALLS",
+  "label": "处理拨出电话"
+ },
+ {
+  "op": "USE_FINGERPRINT",
+  "label": "指纹"
+ },
+ {
+  "op": "BODY_SENSORS",
+  "label": "身体传感器"
+ },
+ {
+  "op": "READ_CELL_BROADCASTS",
+  "label": "读取小区广播"
+ },
+ {
+  "op": "MOCK_LOCATION",
+  "label": "模拟位置"
+ },
+ {
+  "op": "READ_EXTERNAL_STORAGE",
+  "label": "读取存储空间"
+ },
+ {
+  "op": "WRITE_EXTERNAL_STORAGE",
+  "label": "写入存储空间"
+ },
+ {
+  "op": "TURN_ON_SCREEN",
+  "label": "开启屏幕"
+ },
+ {
+  "op": "GET_ACCOUNTS",
+  "label": "获取帐号"
+ },
+ {
+  "op": "RUN_IN_BACKGROUND",
+  "label": "在后台运行"
+ },
+ {
+  "op": "AUDIO_ACCESSIBILITY_VOLUME",
+  "label": "无障碍功能音量"
+ },
+ {
+  "op": "READ_PHONE_NUMBERS",
+  "label": "读取手机号码"
+ },
+ {
+  "op": "REQUEST_INSTALL_PACKAGES",
+  "label": "请求安装应用"
+ },
+ {
+  "op": "PICTURE_IN_PICTURE",
+  "label": "进入画中画模式"
+ },
+ {
+  "op": "INSTANT_APP_START_FOREGROUND",
+  "label": ""
+ },
+ {
+  "op": "ANSWER_PHONE_CALLS",
+  "label": "接听电话"
+ },
+ {
+  "op": "RUN_ANY_IN_BACKGROUND",
+  "label": ""
+ },
+ {
+  "op": "CHANGE_WIFI_STATE",
+  "label": ""
+ },
+ {
+  "op": "REQUEST_DELETE_PACKAGES",
+  "label": "请求删除应用"
+ },
+ {
+  "op": "BIND_ACCESSIBILITY_SERVICE",
+  "label": "使用无障碍服务"
+ },
+ {
+  "op": "ACCEPT_HANDOVER",
+  "label": "继续进行来自其他应用的通话"
+ },
+ {
+  "op": "MANAGE_IPSEC_TUNNELS",
+  "label": "建立和管理 IPsec Tunnels"
+ },
+ {
+  "op": "START_FOREGROUND",
+  "label": "运行前台服务"
+ },
+ {
+  "op": "BLUETOOTH_SCAN",
+  "label": "蓝牙扫描"
+ },
+ {
+  "op": "USE_BIOMETRIC",
+  "label": "使用生物识别硬件"
+ },
+ {
+  "op": "ACTIVITY_RECOGNITION",
+  "label": "识别身体活动"
+ },
+ {
+  "op": "SMS_FINANCIAL_TRANSACTIONS",
+  "label": "付费短信权限"
+ },
+ {
+  "op": "READ_MEDIA_AUDIO",
+  "label": "读取你的音乐收藏"
+ },
+ {
+  "op": "WRITE_MEDIA_AUDIO",
+  "label": "写入你的音乐收藏"
+ },
+ {
+  "op": "READ_MEDIA_VIDEO",
+  "label": "读取你的视频收藏"
+ },
+ {
+  "op": "WRITE_MEDIA_VIDEO",
+  "label": "写入你的视频收藏"
+ },
+ {
+  "op": "READ_MEDIA_IMAGES",
+  "label": "读取你的照片收藏"
+ },
+ {
+  "op": "WRITE_MEDIA_IMAGES",
+  "label": "写入你的照片收藏"
+ },
+ {
+  "op": "ACCESS_ACCESSIBILITY",
+  "label": ""
+ },
+ {
+  "op": "READ_DEVICE_IDENTIFIERS",
+  "label": "读取设备识别码"
+ },
+ {
+  "op": "ACCESS_MEDIA_LOCATION",
+  "label": "从媒体文件中读取位置信息"
+ },
+ {
+  "op": "QUERY_ALL_PACKAGES",
+  "label": "查询所有软件包"
+ },
+ {
+  "op": "MANAGE_EXTERNAL_STORAGE",
+  "label": "管理所有文件"
+ },
+ {
+  "op": "INTERACT_ACROSS_PROFILES",
+  "label": ""
+ },
+ {
+  "op": "ACTIVATE_PLATFORM_VPN",
+  "label": ""
+ },
+ {
+  "op": "LOADER_USAGE_STATS",
+  "label": ""
+ },
+ {
+  "op": "AUTO_REVOKE_PERMISSIONS_IF_UNUSED",
+  "label": ""
+ },
+ {
+  "op": "AUTO_REVOKE_MANAGED_BY_INSTALLER",
+  "label": ""
+ }
+]
