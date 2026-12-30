@@ -107,8 +107,14 @@
 gradlew.bat assembleDebug
 ```
 
-产物：`app/build/outputs/apk/debug/app-debug.apk`。
+产物：`app/build/outputs/apk/debug/app-debug.apk`（`./gradlew assembleRelease` 则输出 `app/build/outputs/apk/release/app-release.apk`）。
 （首次构建需要联网下载依赖；用 Android Studio 直接打开仓库根目录也可以。）
+
+### 签名与包名（重要，别改）
+
+- **包名（applicationId）**：`com.vc68.permcenter`（`app/build.gradle.kts` 的 `applicationId` 与 `namespace`，改动会导致覆盖安装失败）；
+- **签名密钥**：`keystore/debug.keystore`（仓库自带，alias `androiddebugkey`，store/key 密码均为 `android`），`app/build.gradle.kts` 的 `signingConfigs.debug` 已指向它，release 也复用它；证书 SHA-256 = `43805eab87e002fd16baa70eb1389459e80ed04fd40e29d8934e886faa4090b4`（与已发布的 `dist/permcenter-v1.0.x.apk` 一致）；
+- 用其他密钥 / 改包名重新打包，已安装用户无法覆盖安装（`INSTALL_FAILED_UPDATE_INCOMPATIBLE`），只能卸载重装。任何 AI / 开发者接手时：**不要重新生成 keystore、不要改包名**，直接 `./gradlew assembleDebug` 或 `assembleRelease` 即可。
 
 依赖：`androidx.core:core-ktx:1.15.0`、`androidx.appcompat:appcompat:1.7.0`、`com.google.android.material:material:1.12.0`、`androidx.recyclerview:recyclerview:1.3.2`、`androidx.constraintlayout:constraintlayout:2.0.1`、`dev.rikka.shizuku:api:13.1.5`、`dev.rikka.shizuku:provider:13.1.5`。
 

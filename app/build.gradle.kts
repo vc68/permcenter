@@ -15,9 +15,21 @@ android {
         versionName = "1.0.3"
     }
 
+    // 统一使用仓库自带签名密钥（keystore/debug.keystore，alias androiddebugkey / 密码 android）。
+    // 勿换密钥、勿改 applicationId：否则已安装用户无法覆盖安装（INSTALL_FAILED_UPDATE_INCOMPATIBLE）。
+    signingConfigs {
+        getByName("debug") {
+            storeFile = rootProject.file("keystore/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
