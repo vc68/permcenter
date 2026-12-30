@@ -88,7 +88,7 @@ $GRADLE assembleDebug --offline --console=plain
 # 5. git add/commit/tag vX.Y.Z/push；gh release create vX.Y.Z dist/permcenter-vX.Y.Z.apk --title ... --notes ...
 ```
 （若 `./gradlew` 可用也可直接 `./gradlew assembleDebug`；首次会下载 Gradle 8.9 与依赖。）
-APK 目前是 **debug 签名**（可直接侧载）；如需正式签名自行配置 keystore。
+APK 统一使用仓库自带 **`keystore/debug.keystore`** 签名（alias `androiddebugkey`，密码 `android`；`app/build.gradle.kts` 的 `signingConfigs.debug` 指向它，release 也复用它；证书 SHA-256 `43805eab87e002fd16baa70eb1389459e80ed04fd40e29d8934e886faa4090b4`，与 `dist/permcenter-v1.0.x.apk` 一致）。**不要重新生成 keystore、不要改包名 `com.vc68.permcenter`**，否则已安装用户无法覆盖安装（`INSTALL_FAILED_UPDATE_INCOMPATIBLE`），只能卸载重装。
 
 ## 5. 已知问题 / 待办（按优先级）
 
