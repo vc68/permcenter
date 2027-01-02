@@ -168,12 +168,14 @@ class OpAppsActivity : AppCompatActivity() {
         if (targets.isEmpty()) return
         busy = true
         btnBatch.isEnabled = false
-        Log.i("Batch", "batch set op=${meta.name} mode=${opt.mode} targets=${targets.size}")
+        // 「默认」不能写 default（Android 13 会存成显式 MODE_DEFAULT(3) 并导致该 op 被拒绝），要写 op 真正的默认模式
+        val cmdMode = if (opt.mode == "default") (meta.defaultMode ?: "allow") else opt.mode
+        Log.i("Batch", "batch set op=${meta.name} mode=${opt.mode} cmd=$cmdMode targets=${targets.size}")
         val pkgs = targets.map { it.pkg }
         val sb = StringBuilder()
         sb.append("ok=0; fail=0\n")
         sb.append("for p in ").append(pkgs.joinToString(" ")).append("; do\n")
-        sb.append("  if appops set \"\$p\" ").append(meta.name).append(' ').append(opt.mode)
+        sb.append("  if appops set \"\$p\" ").append(meta.name).append(' ').append(cmdMode)
             .append(" >/dev/null 2>&1; then ok=\$((ok+1)); else fail=\$((fail+1)); echo \"FAIL \$p\"; fi\n")
         sb.append("done\n")
         sb.append("appops write-settings >/dev/null 2>&1\n")

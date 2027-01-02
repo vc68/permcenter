@@ -17,8 +17,10 @@ data class AppEntry(
     val enabled: Boolean,
     val requestedPerms: List<String>,
     val runtimePerms: List<RuntimePerm>,
-    /** 只包含非默认（已显式设置）的 op，已把 uid 级设置合并进来 */
-    val ops: Map<String, OpState>
+    /** 只包含非默认（已显式设置）的 op，已把 uid 级设置合并进来；与系统默认模式等价的模式已归一为默认 */
+    val ops: Map<String, OpState>,
+    /** 系统 dumpsys 里该应用实际有记录的 op（含默认模式但有访问/拒绝历史、或残留显式 default 覆盖的），用于详情页展示 */
+    val presentOps: Set<String> = emptySet()
 ) {
     val modifiedOps: List<Pair<String, OpState>> get() = ops.entries.filter { it.value.isModified }.map { it.key to it.value }
     val modifiedCount: Int get() = ops.count { it.value.isModified }

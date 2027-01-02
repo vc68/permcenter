@@ -9,7 +9,7 @@
 
 ## 下载
 
-- **最新版本**：见 GitHub [Releases](https://github.com/vc68/permcenter/releases/latest)（推荐下载 `permcenter-v1.0.3.apk`）
+- **最新版本**：见 GitHub [Releases](https://github.com/vc68/permcenter/releases/latest)（推荐下载 `permcenter-v1.0.4.apk`）
 - 历史版本也保存在仓库 [`dist/`](dist/) 目录
 
 安装：把 APK 传到手机/平板点击安装（MIUI 需在开发者选项打开「USB 安装」，否则 `adb install` 会被拦截）。

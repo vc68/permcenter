@@ -116,6 +116,40 @@ E = [
  ("MANAGE_MEDIA","OTHER","MANAGE_MEDIA",31,"管理媒体"),
 ]
 
+# 各 op 的系统默认模式（AOSP 13 AppOpsManager.sOpDefaultMode；未列出的均为 allow）。
+# 用于「默认（跟随系统）」：Android 13 的 `appops set pkg op default` 会把 MODE_DEFAULT(3)
+# 写成显式覆盖，对默认模式不是 default 的 op 会被 noteOp 当成非 ALLOWED 而拒绝，
+# 所以必须改成该 op 真正的默认模式，才能等价于系统默认。
+DEFAULT_MODES = {
+    "WRITE_SMS": "ignore",
+    "PROJECT_MEDIA": "ignore",
+    "ACTIVATE_VPN": "ignore",
+    "ACTIVATE_PLATFORM_VPN": "ignore",
+    "MOCK_LOCATION": "deny",
+    "MANAGE_IPSEC_TUNNELS": "deny",
+    "WRITE_MEDIA_AUDIO": "deny",
+    "WRITE_MEDIA_VIDEO": "deny",
+    "WRITE_MEDIA_IMAGES": "deny",
+    "READ_DEVICE_IDENTIFIERS": "deny",
+    "NO_ISOLATED_STORAGE": "deny",
+    "OP_NO_ISOLATED_STORAGE": "deny",
+    "WRITE_SETTINGS": "default",
+    "GET_USAGE_STATS": "default",
+    "REQUEST_INSTALL_PACKAGES": "default",
+    "SMS_FINANCIAL_TRANSACTIONS": "default",
+    "LEGACY_STORAGE": "default",
+    "QUERY_ALL_PACKAGES": "default",
+    "MANAGE_EXTERNAL_STORAGE": "default",
+    "INTERACT_ACROSS_PROFILES": "default",
+    "LOADER_USAGE_STATS": "default",
+    "MANAGE_ONGOING_CALLS": "default",
+    "MANAGE_CREDENTIALS": "default",
+    "USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER": "default",
+    "SCHEDULE_EXACT_ALARM": "default",
+    "MANAGE_MEDIA": "default",
+    "SYSTEM_ALERT_WINDOW": "default",
+}
+
 lines = []
 lines.append("package com.vc68.permcenter")
 lines.append("")
@@ -125,7 +159,7 @@ lines.append('    PHONE("电话"), SMS("短信"), STORAGE("存储"), SENSORS("�
 lines.append('    DEVICE("设备与附近设备"), APPS("特殊权限与应用"), BACKGROUND("后台与电池"), AUDIO("音频"), OTHER("其他")')
 lines.append("}")
 lines.append("")
-lines.append("data class OpMeta(val name: String, val label: String, val category: OpCategory, val perm: String?, val since: Int)")
+lines.append("data class OpMeta(val name: String, val label: String, val category: OpCategory, val perm: String?, val since: Int, val defaultMode: String? = null)")
 lines.append("")
 lines.append("object OpCatalog {")
 lines.append("    val ALL: List<OpMeta> = listOf(")
@@ -134,7 +168,8 @@ for op, cat, perm, since, label in E:
     if not lab:
         raise SystemExit('missing label for ' + op)
     perm_k = ('"' + perm + '"') if perm else 'null'
-    lines.append('        OpMeta("%s", "%s", OpCategory.%s, %s, %d),' % (op, lab.replace('"', '\\"'), cat, perm_k, since))
+    dm = DEFAULT_MODES.get(op, "allow")
+    lines.append('        OpMeta("%s", "%s", OpCategory.%s, %s, %d, "%s"),' % (op, lab.replace('"', '\\"'), cat, perm_k, since, dm))
 lines.append("    )")
 lines.append("")
 lines.append("    private val byName: Map<String, OpMeta> = ALL.associateBy { it.name }")
@@ -146,7 +181,7 @@ lines.append("    fun forPerm(perm: String): List<OpMeta> = byPerm[perm] ?: empt
 lines.append("")
 lines.append("    fun available(sdk: Int): List<OpMeta> = ALL.filter { it.since <= sdk }")
 lines.append("")
-lines.append("    fun metaFor(name: String, sdk: Int): OpMeta = byName[name] ?: OpMeta(name, name, OpCategory.OTHER, null, 0)")
+lines.append("    fun metaFor(name: String, sdk: Int): OpMeta = byName[name] ?: OpMeta(name, name, OpCategory.OTHER, null, 0, null)")
 lines.append("}")
 out = os.path.join(base, '..', 'app', 'src', 'main', 'java', 'com', 'vc68', 'permcenter', 'OpCatalog.kt')
 open(out, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')

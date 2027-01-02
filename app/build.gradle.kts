@@ -11,8 +11,8 @@ android {
         applicationId = "com.vc68.permcenter"
         minSdk = 26
         targetSdk = 33
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
     }
 
     // 统一使用仓库自带签名密钥（keystore/debug.keystore，alias androiddebugkey / 密码 android）。

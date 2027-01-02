@@ -141,6 +141,14 @@ class AppDetailActivity : AppCompatActivity() {
             ops.putAll(all)
         } else {
             for (m in available) if (entry.requests(m)) ops[m.name] = m
+            // 没有关联运行时权限的 op（如 TAKE_AUDIO_FOCUS、WAKE_LOCK）不会命中 requests()：
+            // 只要系统里对该应用有记录（访问/拒绝历史、或残留覆盖），即使当前是「默认」也要列出来，
+            // 否则把它设为「默认」后就会从应用详情里消失。
+            for (name in entry.presentOps) {
+                if (ops.containsKey(name)) continue
+                val m = OpCatalog.find(name) ?: continue
+                if (m.since <= sdk && m.perm == null) ops[name] = m
+            }
             for (name in entry.ops.keys) if (!ops.containsKey(name)) ops[name] = OpCatalog.metaFor(name, sdk)
         }
         val sorted = ops.values.sortedWith(
